@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+
+
+
+
+main{max-width:560px;margin:52px auto 100px;padding:0 24px}
+.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:13px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.4px;margin-bottom:10px}
+.page-sub{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:36px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px}
+.qcard{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:15px 17px;text-decoration:none;color:var(--text);transition:border-color .15s}.qcard:hover{border-color:#AAA}
+.qcard-icon{font-size:1.2rem;margin-bottom:7px}
+.qcard-title{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;margin-bottom:2px}
+.qcard-desc{font-size:.76rem;color:var(--muted)}
+.sec-lbl{font-size:.76rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600;padding-bottom:11px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.77rem;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#C0BEBA}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--black)}
+.field textarea{resize:vertical;min-height:100px}
+.submit-btn{width:100%;background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.94rem;padding:13px;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s;margin-top:6px}
+.submit-btn:hover{opacity:.82}
+.success{display:none;text-align:center;padding:44px 0}
+.success-emoji{font-size:2.4rem;margin-bottom:13px}
+.success h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.success p{font-size:.85rem;color:var(--muted)}
+@media(max-width:480px){.nl{display:none}main{padding:0 16px;margin-top:36px}.quick{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Get in touch</p>
+  <h1 class="page-title">Contact Us</h1>
+  <p class="page-sub">Have a question about the research, want to collaborate, or found a bug? Reach out — every message is read.</p>
+  <div class="quick">
+    <a class="qcard" href="report.html"><div class="qcard-icon">🔥</div><div class="qcard-title">Report a Rumor</div><div class="qcard-desc">Submit suspicious content</div></a>
+    <a class="qcard" href="report.html"><div class="qcard-icon">💬</div><div class="qcard-title">Ask a Question</div><div class="qcard-desc">Get expert verification</div></a>
+    <a class="qcard" href="how.html"><div class="qcard-icon">📐</div><div class="qcard-title">Methodology</div><div class="qcard-desc">How the scoring works</div></a>
+    <a class="qcard" href="about.html"><div class="qcard-icon">📄</div><div class="qcard-title">About the Thesis</div><div class="qcard-desc">Research background</div></a>
+  </div>
+  <div class="sec-lbl">Send a message</div>
+  <div id="form-wrap">
+    <div class="field"><label>Name</label><input type="text" placeholder="Your name"/></div>
+    <div class="field"><label>Email *</label><input type="email" id="c-email" placeholder="you@example.com"/></div>
+    <div class="field"><label>Subject</label>
+      <select><option disabled selected>Select…</option><option>General enquiry</option><option>Research collaboration</option><option>API access request</option><option>Bug report</option><option>Expert application</option><option>Other</option></select>
+    </div>
+    <div class="field"><label>Message *</label><textarea id="c-msg" placeholder="How can we help?"></textarea></div>
+    <button class="submit-btn" onclick="send()">Send Message</button>
+  </div>
+  <div class="success" id="success">
+    <div class="success-emoji">📬</div>
+    <h3>Message sent</h3>
+    <p>We'll get back to you as soon as possible.</p>
+  </div>
+</main>
+<script>
+async function send(){
+  const e=document.getElementById('c-email').value.trim(),m=document.getElementById('c-msg').value.trim();
+  if(!e||!m){alert('Please fill in email and message.');return;}
+  await new Promise(r=>setTimeout(r,500));
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('success').style.display='block';
+}
+</script>
+<script src="nav.js"></script>
+<script>injectNav('contact');</script>
+</body>
+</html>

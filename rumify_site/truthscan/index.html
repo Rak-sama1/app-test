@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rumify — Hybrid Rumor Detection Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+/* nav styles in nav.js */
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:60px 48px 60px}
+.hero-inner{max-width:1080px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center}
+.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:18px;display:block}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,3.8vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.5px;margin-bottom:18px}
+.hero-desc{font-size:.95rem;line-height:1.75;color:var(--muted);max-width:430px;margin-bottom:36px}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;padding:13px 26px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.cta:hover{opacity:.8}
+
+/* STATS from thesis (Vosoughi 2018, Shao 2018) */
+.stats{display:flex;gap:32px;margin-top:44px;padding-top:40px;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-.5px;margin-bottom:2px}
+.stat-lbl{font-size:.74rem;color:var(--muted);line-height:1.4}
+
+/* VISUAL PANEL */
+.hero-panel{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.panel-title{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.score-name{font-size:.85rem;font-weight:500}
+.score-bar-bg{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.score-bar{height:100%;border-radius:3px}
+.score-val{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:700;width:28px;text-align:right}
+.panel-verdict{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:6px}
+.panel-divider{height:1px;background:var(--border)}
+.panel-claim{font-size:.82rem;color:var(--muted);line-height:1.55;font-style:italic}
+
+/* FEATURES STRIP */
+#features{padding:80px 48px;border-top:1px solid var(--border)}
+.feat-inner{max-width:1080px;margin:0 auto}
+.feat-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:14px}
+.feat-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;letter-spacing:-.3px;margin-bottom:48px;max-width:540px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px}
+.feat-icon{font-size:1.4rem;margin-bottom:12px}
+.feat-card h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:7px}
+.feat-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.feat-badge{display:inline-block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:2px 7px;border-radius:4px;margin-top:10px}
+
+/* SEARCH */
+#search{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 48px;border-top:1px solid var(--border)}
+#search h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:700;text-align:center;letter-spacing:-.4px;margin-bottom:12px;max-width:540px;line-height:1.2}
+.search-sub{font-size:.88rem;color:var(--muted);text-align:center;margin-bottom:36px}
+.search-wrap{width:100%;max-width:580px;position:relative}
+.search-wrap input{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:40px;padding:16px 56px 16px 50px;font-size:.95rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.search-wrap input::placeholder{color:#C0BEBA}
+.search-wrap input:focus{border-color:var(--black)}
+.si{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#C0BEBA;pointer-events:none}
+.sgo{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:var(--black);border:none;width:38px;height:38px;border-radius:50%;color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .15s}
+.sgo:hover{opacity:.75}
+.hint-row{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hint{font-size:.78rem;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer;transition:border-color .15s}
+.hint:hover{border-color:#AAA;color:var(--text)}
+.search-note{margin-top:20px;font-size:.76rem;color:var(--muted);text-align:center;max-width:420px;line-height:1.6}
+
+@media(max-width:700px){
+  nav{padding:0 20px;gap:16px}.nl{display:none}
+  #hero,#features,#search{padding-left:20px;padding-right:20px}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-panel{display:none}
+  .stats{gap:20px}
+  .feat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Master's Thesis · NLP · Hybrid AI Detection</span>
+      <h1>Detect and Defend Against Rumors</h1>
+      <p class="hero-desc">A hybrid platform combining NLP models, community verification, and expert validation to score, classify, and debunk rumors — before they spread.</p>
+      <a class="cta" href="#search">
+        Discover The Truth
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div class="stats">
+        <div>
+          <div class="stat-num">6×</div>
+          <div class="stat-lbl">Faster spread of false news vs true news<br><span style="font-size:.68rem;opacity:.7">Vosoughi et al., 2018</span></div>
+        </div>
+        <div>
+          <div class="stat-num">31%</div>
+          <div class="stat-lbl">Low-credibility content spread by bots<br><span style="font-size:.68rem;opacity:.7">Shao et al., 2018</span></div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Verification layers:<br>AI · Community · Expert</div>
+        </div>
+      </div>
+    </div>
+    <!-- Live example panel -->
+    <div class="hero-panel">
+      <div class="panel-title">Example · Analyzed claim</div>
+      <div class="panel-claim">"5G towers caused the COVID-19 pandemic"</div>
+      <div class="panel-divider"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:16px">
+          <div style="width:80px;height:80px;border-radius:50%;border:3px solid #C8281A44;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:#C8281A;line-height:1">3</span>
+            <span style="font-size:.65rem;color:var(--muted)">/ 10</span>
+          </div>
+          <div style="flex:1">
+            <div style="font-size:.74rem;color:var(--muted);margin-bottom:6px">Credibility score</div>
+            <div style="height:5px;background:var(--border);border-radius:3px;overflow:hidden">
+              <div style="width:30%;height:100%;background:#C8281A;border-radius:3px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="panel-verdict" style="background:#FDE8E7;color:#C8281A">🔴 False</span>
+        <span class="panel-verdict" style="background:#EDF7F0;color:#1F6B3A">👤 Expert verified</span>
+        <span class="panel-verdict" style="background:#FFF8E1;color:#8A6D00">💬 3 reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="feat-inner">
+    <p class="feat-label">How Rumify works</p>
+    <h2 class="feat-title">A 3-layer hybrid system — AI, community, and experts</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <h3>Layer 1 — AI Evaluation</h3>
+        <p>NLP models (BERT-based) preprocess the claim, extract features, and assign an initial credibility score across three dimensions: Certainty, Trueness, and Feedback Quality.</p>
+        <span class="feat-badge" style="background:#EEF3FF;color:#3B5BDB">Automated</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👥</div>
+        <h3>Layer 2 — Community Verification</h3>
+        <p>Users vote, comment, and attach evidence. Each contribution is weighted by the user's reputation score — calculated using the IARR iterative algorithm from the thesis.</p>
+        <span class="feat-badge" style="background:#FFF8E1;color:#8A6D00">Participatory</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <h3>Layer 3 — Expert Validation</h3>
+        <p>Verified experts issue the final verdict (True / False / Partially True / Unverified) with a written justification. Expert decisions feed back into AI retraining.</p>
+        <span class="feat-badge" style="background:#EDF7F0;color:#1F6B3A">Authoritative</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h3>Certainty-First Scoring</h3>
+        <p>Assertive claims ("X is happening") are prioritized over speculative ones ("X may happen"). Assertive claims are prioritised by the scoring system over speculative or opinion-based ones.</p>
+        
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Bayesian Trueness Estimation</h3>
+        <p>Trueness blends the ML model's initial prediction with community ratings — giving more weight to credible voters as votes accumulate.</p>
+        
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <h3>Feedback Quality Scoring</h3>
+        <p>Comments are evaluated on correctness, depth, and reasoning quality. This means well-argued, evidence-backed reviews carry more weight than simple reactions.</p>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section id="search">
+  <h2>You've Been Lied to All This Time</h2>
+  <p class="search-sub">Search any claim, headline, or topic — our NLP engine will find and score relevant rumors.</p>
+  <div class="search-wrap">
+    <svg class="si" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="q" type="text" placeholder="Search your first article...." onkeydown="if(event.key==='Enter')go()"/>
+    <button class="sgo" onclick="go()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hint-row">
+    <span class="hint" onclick="setQ('COVID vaccine')">COVID vaccine</span>
+    <span class="hint" onclick="setQ('election fraud')">Election fraud</span>
+    <span class="hint" onclick="setQ('5G tower')">5G tower</span>
+    <span class="hint" onclick="setQ('climate change')">Climate change</span>
+    <span class="hint" onclick="setQ('Mediterranean diet')">Mediterranean diet</span>
+  </div>
+  <p class="search-note">The search engine uses semantic matching — not just keywords — to detect rumor variants even when phrased differently.</p>
+</section>
+
+<script>
+function go(){const q=document.getElementById('q').value.trim();window.location.href='results.html'+(q?'?q='+encodeURIComponent(q):'');}
+function setQ(v){document.getElementById('q').value=v;document.getElementById('q').focus();}
+</script>
+<script src="nav.js"></script>
+<script>injectNav('home');</script>
+</body>
+</html>

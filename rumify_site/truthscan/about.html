@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A;--gb:#EDF7F0;--gbt:#1F6B3A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+
+
+
+
+
+main{max-width:740px;margin:52px auto 100px;padding:0 24px}
+.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:13px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.4px;margin-bottom:12px}
+.page-lead{font-size:.93rem;color:var(--muted);line-height:1.75;margin-bottom:48px;max-width:600px}
+
+.sec{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding-bottom:11px;border-bottom:1px solid var(--border);margin-bottom:20px;margin-top:40px}
+.body-text{font-size:.92rem;line-height:1.8;color:#3A3835;margin-bottom:14px}
+
+/* ARCHITECTURE LAYERS */
+.arch{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.arch-layer{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.arch-icon{font-size:1.1rem;flex-shrink:0}
+.arch-name{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;margin-bottom:2px}
+.arch-desc{font-size:.78rem;color:var(--muted)}
+.arch-arrow{text-align:center;font-size:.9rem;color:var(--muted);padding:2px 0}
+
+/* AUTHOR CARD */
+.author-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px;display:flex;gap:18px;align-items:flex-start}
+.author-av{width:48px;height:48px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.author-name{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:2px}
+.author-role{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.author-bio{font-size:.85rem;line-height:1.65;color:#3A3835}
+
+@media(max-width:600px){.nl{display:none}main{padding:0 16px;margin-top:36px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Master's Thesis · Computer Science</p>
+  <h1 class="page-title">About Rumify</h1>
+  <p class="page-lead">Rumify is the practical implementation of a master's thesis on hybrid rumor detection — combining NLP models, community participation, and expert validation into a unified platform.</p>
+
+  <div class="sec">The research problem</div>
+  <p class="body-text">Rumors travel 6× faster than true news and reach 1,500 users in the time true information reaches 1,000 (Vosoughi et al., 2018). Manual fact-checking is too slow. Fully automated AI systems lack transparency and cultural context. Neither alone is sufficient.</p>
+  <p class="body-text">This thesis identifies three critical gaps in existing systems: fragmentation of solutions (AI OR community OR experts — never unified), lack of multilingual support, and limited explainability. Rumify addresses all three.</p>
+
+  <div class="sec">System architecture — 4 service layers</div>
+  <div class="arch">
+    <div class="arch-layer"><div class="arch-icon">🧠</div><div><div class="arch-name">NLP Models + Prediction Models</div><div class="arch-desc">BERT-based transformers for classification · SVM and LSTM baselines · Feature extraction pipeline</div></div></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="arch-icon">⚙️</div><div><div class="arch-name">Core Services — Ranking & Accuracy</div><div class="arch-desc">Ranking and accuracy services · Community reputation system · Score computation</div></div></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="arch-icon">🔍</div><div><div class="arch-name">Search Service + Event Broker</div><div class="arch-desc">Semantic search index · Event-driven updates · Real-time score propagation</div></div></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="arch-icon">🖥️</div><div><div class="arch-name">Presentation Layer</div><div class="arch-desc">This web interface — browse, report, review, explore methodology</div></div></div>
+  </div>
+
+
+
+
+
+  <div class="sec">About the author</div>
+  <div class="author-card">
+    <div class="author-av">👤</div>
+    <div>
+      <div class="author-name">Master's Student — Computer Science</div>
+      <div class="author-role">Faculty of Computer Science · Algeria</div>
+      <div class="author-bio">This project was developed as a master's thesis in computer science, specialising in natural language processing and information integrity systems. The work draws on research from Allport & Postman (rumor psychology), Vosoughi et al. (misinformation spread), and Shao et al. (bot behavior) to build a practical, hybrid detection platform grounded in both theory and real-world use.</div>
+    </div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>injectNav('about');</script>
+</body>
+</html>

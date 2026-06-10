@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Expert Dashboard — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A;--gb:#EDF7F0;--gbt:#1F6B3A;--ab:#FDF8E7;--abt:#8A6D00}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+
+.sidebar{width:220px;background:var(--black);color:#E8E6E2;display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.sidebar-logo{padding:22px 20px 18px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.3px;border-bottom:1px solid rgba(255,255,255,.08)}.sidebar-logo span{color:#E84545}
+.sidebar-role{font-size:.68rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;padding:14px 20px 8px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:.87rem;color:rgba(255,255,255,.65);cursor:pointer;transition:all .15s;text-decoration:none;border-left:3px solid transparent}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-item.active{color:#fff;background:rgba(255,255,255,.1);border-left-color:#fff}
+.nav-item svg{flex-shrink:0;opacity:.7}.nav-item.active svg{opacity:1}
+.sidebar-bottom{margin-top:auto;padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar-user{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.su-avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.su-name{font-size:.83rem;color:#E8E6E2;font-weight:500}.su-role{font-size:.7rem;color:rgba(255,255,255,.4)}
+.logout-btn{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:8px;font-size:.8rem;color:rgba(255,255,255,.6);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;text-align:center}
+.logout-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.main{margin-left:220px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:56px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:10}
+.topbar-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-right:auto}
+.content{padding:28px;flex:1}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.stat-label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.5px;margin-bottom:4px}
+.stat-sub{font-size:.74rem;color:var(--muted)}
+
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:14px}
+.table-wrap{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px}
+table{width:100%;border-collapse:collapse}
+th{font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg)}
+td{padding:12px 16px;font-size:.85rem;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAF8}
+.badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:4px}
+.badge.urgent{background:#FDE8E7;color:var(--red)}
+.badge.normal{background:#FFF8E1;color:#8A6D00}
+.badge.done{background:var(--gb);color:var(--gbt)}
+.badge.false{background:#FDE8E7;color:var(--red)}
+.badge.true{background:var(--gb);color:var(--gbt)}
+.badge.partial{background:#EEF3FF;color:#3B5BDB}
+.badge.unverified{background:#F2F2F2;color:#555}
+.action-btns{display:flex;gap:6px}
+.act{border:none;border-radius:6px;padding:5px 11px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s}
+.act:hover{opacity:.8}
+.act.primary{background:var(--black);color:var(--white)}
+.act.view{background:#F2F2F2;color:#555}
+.act.skip{background:#FFF8E1;color:#8A6D00}
+.act.delete{background:#FDE8E7;color:var(--red)}
+
+/* VERDICT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:14px;padding:28px;width:100%;max-width:560px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:14px}
+.info-row{display:flex;gap:10px;margin-bottom:10px;font-size:.84rem;flex-wrap:wrap}
+.info-pill{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:4px 10px}
+.claim-box{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:7px;padding:12px 14px;font-size:.85rem;line-height:1.65;font-style:italic;color:#3A3835;margin-bottom:16px}
+.community-summary{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cs-item{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:11px 14px;flex:1;min-width:100px;text-align:center}
+.cs-val{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:2px}
+.cs-lbl{font-size:.71rem;color:var(--muted)}
+.sec-lbl{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:8px}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.verdict-opt{border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer;transition:all .15s;text-align:center}
+.verdict-opt:hover{border-color:#AAA}
+.verdict-opt.on{border-width:2px}
+.verdict-opt.on.false{border-color:var(--red);background:#FDE8E7}
+.verdict-opt.on.true{border-color:var(--gbt);background:var(--gb)}
+.verdict-opt.on.partial{border-color:#3B5BDB;background:#EEF3FF}
+.verdict-opt.on.unverified{border-color:#555;background:#F2F2F2}
+.vo-label{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700}
+.vo-desc{font-size:.72rem;color:var(--muted);margin-top:2px}
+.justif{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-size:.87rem;font-family:'Inter',sans-serif;color:var(--text);resize:vertical;min-height:90px;outline:none;margin-bottom:14px}
+.justif:focus{border-color:var(--black)}
+.justif::placeholder{color:#C0BEBA}
+.modal-btns{display:flex;gap:9px}
+.modal-btn{flex:1;padding:12px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:opacity .15s}
+.modal-btn:hover{opacity:.82}
+.modal-btn.submit{background:var(--black);color:var(--white)}
+.modal-btn.cancel{background:#F2F2F2;color:#555}
+
+/* REP METER */
+.rep-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:24px}
+.rep-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.rep-title{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700}
+.rep-score{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#1F6B3A}
+.rep-bar-bg{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.rep-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,#7FD09A,#1F6B3A);transition:width 1s ease}
+.rep-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rb-item{text-align:center;padding:10px;background:var(--bg);border-radius:7px}
+.rb-val{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:2px}
+.rb-lbl{font-size:.7rem;color:var(--muted)}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--black);color:#fff;border-radius:9px;padding:12px 18px;font-size:.86rem;z-index:300;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:900px){.stats-grid{grid-template-columns:1fr 1fr}.sidebar{display:none}.main{margin-left:0}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">Rumi<span>fy</span></div>
+  <div class="sidebar-role">Expert Panel</div>
+  <a class="nav-item active" onclick="showSection('queue')">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Verdict Queue <span style="margin-left:auto;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px">2</span>
+  </a>
+  <a class="nav-item" onclick="showSection('history')">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    My Verdicts
+  </a>
+  <a class="nav-item" onclick="showSection('browse')">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Browse Rumors
+  </a>
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="su-avatar">SK</div>
+      <div><div class="su-name">Dr. Sarah K.</div><div class="su-role">Verified Expert · Health</div></div>
+    </div>
+    <button class="logout-btn" onclick="window.location.href='login.html'">Sign out</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Verdict Queue</div>
+    <span style="font-size:.8rem;color:var(--muted)">Dr. Sarah K.</span>
+    <span style="display:inline-flex;align-items:center;gap:5px;font-size:.78rem;background:var(--gb);color:var(--gbt);padding:4px 10px;border-radius:20px;font-weight:600">🎓 Verified Expert</span>
+    <a href="index.html" style="font-size:.82rem;color:var(--muted);text-decoration:none">← Back to site</a>
+  </div>
+  <div class="content" id="content"></div>
+</div>
+
+<!-- VERDICT MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const MY_VERDICTS=[
+  {rid:1,title:'Did 5G towers cause COVID-19?',verdict:'false',date:'May 15 2025',note:'Physically impossible — radio waves cannot interact with virus particles.',accuracy:'confirmed'},
+  {rid:4,title:'Drinking bleach kills viruses',verdict:'false',date:'Feb 5 2025',note:'Medically dangerous. Chlorine dioxide is acutely toxic.',accuracy:'confirmed'},
+  {rid:6,title:'Mediterranean diet reduces dementia risk',verdict:'true',date:'Dec 7 2024',note:'Well-designed 10-year longitudinal study. Results consistent with prior meta-analyses.',accuracy:'confirmed'},
+];
+
+const QUEUE=POSTS.filter(p=>p.expertVerdict.label==='Unverified'||p.id===3||p.id===5)
+  .concat([POSTS.find(p=>p.id===3),POSTS.find(p=>p.id===5)])
+  .filter((p,i,a)=>p&&a.findIndex(x=>x&&x.id===p.id)===i);
+
+function showSection(s){
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('topbar-title').textContent={queue:'Verdict Queue',history:'My Verdicts',browse:'Browse Rumors'}[s];
+  if(s==='queue')renderQueue();
+  else if(s==='history')renderHistory();
+  else window.location.href='results.html';
+}
+
+function renderQueue(){
+  document.getElementById('content').innerHTML=`
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Pending verdicts</div><div class="stat-val" style="color:var(--red)">2</div><div class="stat-sub">Awaiting your review</div></div>
+    <div class="stat-card"><div class="stat-label">Verdicts issued</div><div class="stat-val">3</div><div class="stat-sub">All time</div></div>
+    <div class="stat-card"><div class="stat-label">Accuracy rate</div><div class="stat-val" style="color:var(--gbt)">100%</div><div class="stat-sub">Confirmed by admin</div></div>
+    <div class="stat-card" style="border-left:3px solid var(--gbt)">
+      <div class="stat-label">Reputation score</div>
+      <div class="stat-val" style="color:var(--gbt)">9.2<span style="font-size:1rem;font-weight:400;color:var(--muted)">/10</span></div>
+      <div class="stat-sub">Top 5% of experts</div>
+      <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:10px"><div style="width:92%;height:100%;background:linear-gradient(90deg,#7FD09A,#1F6B3A);border-radius:2px"></div></div>
+    </div>
+  </div>
+  <div class="section-title">Rumors awaiting your verdict</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Rumor</th><th>Category</th><th>Score</th><th>Community votes</th><th>Priority</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>${POSTS[2].title}</b><br><span style="font-size:.73rem;color:var(--muted)">${POSTS[2].date}</span></td>
+        <td>${POSTS[2].category}</td>
+        <td><b style="color:#8A6D00">${POSTS[2].scores.S}/10</b></td>
+        <td>${POSTS[2].comments.length} reviews · ${avgRating(POSTS[2].comments)}/10</td>
+        <td><span class="badge normal">Normal</span></td>
+        <td><div class="action-btns"><button class="act primary" onclick="openVerdict(3)">Issue verdict</button><button class="act view" onclick="location.href='rumor.html?id=3'">Preview</button><button class="act delete" onclick="toast('Removed from queue')">Delete</button></div></td>
+      </tr>
+      <tr>
+        <td><b>${POSTS[4].title}</b><br><span style="font-size:.73rem;color:var(--muted)">${POSTS[4].date}</span></td>
+        <td>${POSTS[4].category}</td>
+        <td><b style="color:#8A6D00">${POSTS[4].scores.S}/10</b></td>
+        <td>${POSTS[4].comments.length} reviews · ${avgRating(POSTS[4].comments)}/10</td>
+        <td><span class="badge urgent">Urgent</span></td>
+        <td><div class="action-btns"><button class="act primary" onclick="openVerdict(5)">Issue verdict</button><button class="act view" onclick="location.href='rumor.html?id=5'">Preview</button><button class="act delete" onclick="toast('Removed from queue')">Delete</button></div></td>
+      </tr>
+    </tbody>
+  </table></div>`;
+}
+
+function renderHistory(){
+  document.getElementById('content').innerHTML=`
+  <div class="section-title">Verdicts I've issued</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Rumor</th><th>Verdict</th><th>Date</th><th>My note</th><th>Accuracy</th><th>Action</th></tr></thead>
+    <tbody>${MY_VERDICTS.map(v=>`<tr>
+      <td><a href="rumor.html?id=${v.rid}" style="color:var(--text);font-weight:500;text-decoration:none">${v.title}</a></td>
+      <td><span class="badge ${v.verdict}">${v.verdict}</span></td>
+      <td style="color:var(--muted);font-size:.8rem;white-space:nowrap">${v.date}</td>
+      <td style="max-width:220px;color:var(--muted);font-size:.8rem">${v.note}</td>
+      <td><span class="badge done">✓ ${v.accuracy}</span></td>
+      <td><div class="action-btns"><button class="act view" onclick="location.href='rumor.html?id=${v.rid}'">View</button><button class="act delete" onclick="toast('Verdict deleted')">Delete</button></div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function renderReputation(){
+  document.getElementById('content').innerHTML=`
+  <div class="rep-card">
+    <div class="rep-header">
+      <div>
+        <div class="rep-title">Your reputation score</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:3px">Updated after each verified verdict</div>
+      </div>
+      <div class="rep-score">9.2 / 10</div>
+    </div>
+    <div class="rep-bar-bg"><div class="rep-bar" style="width:92%"></div></div>
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:18px">Top 5% of all expert contributors</div>
+    <div class="rep-breakdown">
+      <div class="rb-item"><div class="rb-val" style="color:var(--gbt)">100%</div><div class="rb-lbl">Verdict accuracy</div></div>
+      <div class="rb-item"><div class="rb-val">3</div><div class="rb-lbl">Verdicts issued</div></div>
+      <div class="rb-item"><div class="rb-val" style="color:var(--gbt)">High</div><div class="rb-lbl">Community trust</div></div>
+    </div>
+  </div>
+  <div class="section-title">How reputation is calculated</div>
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px;font-size:.85rem;line-height:1.75;color:#3A3835">
+    Your reputation score is computed from the accuracy of your past verdicts. Users and experts whose evaluations align with final confirmed outcomes earn a higher score. A higher reputation means your reviews carry more weight in the overall credibility calculation.<br><br>The score updates automatically after each rumor case is closed and confirmed.
+  </div>`;
+  setTimeout(()=>{const bar=document.querySelector('.rep-bar');if(bar)bar.style.width='92%';},100);
+}
+
+let selectedVerdict=null;
+function openVerdict(id){
+  const p=POSTS.find(x=>x.id===id);
+  selectedVerdict=null;
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="modal-title">Issue verdict: ${p.title}</div>
+    <div class="info-row">
+      <span class="info-pill">${p.category}</span>
+      <span class="info-pill">Score: ${p.scores.S}/10</span>
+      <span class="info-pill">${p.comments.length} community reviews</span>
+      <span class="info-pill">⭐ ${avgRating(p.comments)} avg</span>
+    </div>
+    <div class="claim-box">"${p.claim}"</div>
+    <div class="community-summary">
+      ${p.comments.map(c=>`<div class="cs-item"><div class="cs-val">${c.rating}/5</div><div class="cs-lbl">${c.name.split(' ')[0]}</div></div>`).join('')}
+    </div>
+    <div class="sec-lbl">Your verdict *</div>
+    <div class="verdict-grid">
+      <div class="verdict-opt false" onclick="selectVerdict('false',this)"><div class="vo-label" style="color:var(--red)">✗ False</div><div class="vo-desc">Claim is debunked</div></div>
+      <div class="verdict-opt true" onclick="selectVerdict('true',this)"><div class="vo-label" style="color:var(--gbt)">✓ True</div><div class="vo-desc">Claim is verified</div></div>
+      <div class="verdict-opt partial" onclick="selectVerdict('partial',this)"><div class="vo-label" style="color:#3B5BDB">~ Partially True</div><div class="vo-desc">Contains some truth</div></div>
+      <div class="verdict-opt unverified" onclick="selectVerdict('unverified',this)"><div class="vo-label" style="color:#555">? Unverified</div><div class="vo-desc">Cannot confirm yet</div></div>
+    </div>
+    <div class="sec-lbl">Written justification * (shown publicly)</div>
+    <textarea class="justif" id="justif" placeholder="Explain your reasoning with evidence. This note is displayed publicly alongside your verdict. Be specific and reference sources where possible."></textarea>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn submit" onclick="submitVerdict(${id})">Submit verdict</button>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function selectVerdict(v,el){
+  selectedVerdict=v;
+  document.querySelectorAll('.verdict-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function submitVerdict(id){
+  if(!selectedVerdict){toast('Please select a verdict.');return;}
+  const note=document.getElementById('justif').value.trim();
+  if(!note){toast('Please provide a justification.');return;}
+  closeModal();
+  toast('✓ Verdict submitted — community notified');
+  // Remove from queue
+  setTimeout(()=>{if(document.getElementById('content').querySelector('table'))renderQueue();},300);
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+
+renderQueue();
+</script>
+</body>
+</html>

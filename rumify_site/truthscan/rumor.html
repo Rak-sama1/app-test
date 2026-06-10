@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rumor Detail — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A;--ab:#FDF8E7;--abd:#EDD97A;--abt:#8A6D00;--gb:#EDF7F0;--gbd:#7FD09A;--gbt:#1F6B3A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+
+
+
+
+main{max-width:820px;margin:32px auto 80px;padding:0 24px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;color:var(--muted);text-decoration:none;margin-bottom:22px;transition:color .15s}.back:hover{color:var(--text)}
+
+/* HEADER */
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:4px 10px;border-radius:5px;border:1px solid transparent}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:700;letter-spacing:-.3px;line-height:1.2;margin-bottom:13px}
+.meta{display:flex;gap:14px;font-size:.79rem;color:var(--muted);flex-wrap:wrap;margin-bottom:22px;align-items:center}
+
+/* SOURCE BANNER */
+.src-banner{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:11px 15px;margin-bottom:20px;font-size:.84rem}
+.src-banner svg{flex-shrink:0;color:var(--muted)}
+.src-banner a{color:var(--text);font-weight:500;text-decoration:none;word-break:break-all}.src-banner a:hover{opacity:.7}
+.src-banner .ext{margin-left:auto;flex-shrink:0;color:var(--muted)}
+
+/* 3-SCORE BREAKDOWN */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* BANDS */
+.band{border-radius:8px;padding:13px 16px;font-size:.87rem;line-height:1.6;margin-bottom:12px}
+.band-label{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.band.amber{background:var(--ab);border:1px solid var(--abd);color:var(--abt)}.band.amber .band-label{color:#A07800}
+.band.green{background:var(--gb);border:1px solid var(--gbd);color:var(--gbt)}.band.green .band-label{color:#1B5E35}
+
+/* SECTION TITLES */
+.sec{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding-bottom:11px;border-bottom:1px solid var(--border);margin-bottom:16px;margin-top:28px}
+
+/* CLAIM BOX */
+.claim{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:8px;padding:15px 17px;font-size:.9rem;line-height:1.7;color:#3A3835;font-style:italic}
+
+/* NLP GRID */
+.nlp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.nlp-item{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:13px}
+.nlp-val{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:3px}
+.nlp-lbl{font-size:.71rem;color:var(--muted)}
+
+/* EXPERT VERDICT */
+.expert-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.expert-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.expert-avatar{width:36px;height:36px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.expert-name{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600}
+.expert-role{font-size:.74rem;color:var(--muted)}
+.expert-verdict-badge{margin-left:auto;font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:6px}
+.expert-note{font-size:.87rem;line-height:1.65;color:#3A3835}
+.expert-date{font-size:.74rem;color:var(--muted);margin-top:10px}
+
+/* MUTATION / VARIANTS */
+.variants-box{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.variant{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;font-size:.84rem}
+.variant:last-child{border-bottom:none}
+.v-platform{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);flex-shrink:0;width:64px;padding-top:1px}
+.v-text{color:#3A3835;line-height:1.5}
+
+/* COMMENTS */
+.comments-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.comments-header h2{font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:700}
+.sort-sel{font-size:.8rem;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:5px 9px;outline:none;font-family:'Inter',sans-serif;cursor:pointer}
+
+/* COMMENT FORM */
+.cform{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:20px}
+.rating-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.rating-row label{font-size:.78rem;color:var(--muted);flex-shrink:0}
+.rating-input{width:58px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:.9rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text);outline:none;text-align:center;transition:border-color .2s;-moz-appearance:textfield}
+.rating-input:focus{border-color:var(--black)}
+.rating-input::-webkit-inner-spin-button,.rating-input::-webkit-outer-spin-button{-webkit-appearance:none}
+.verdict-select{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 11px;font-size:.85rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;cursor:pointer;appearance:none;min-width:148px}
+.verdict-select:focus{border-color:var(--black)}
+.c-verdict{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:4px;flex-shrink:0}
+.c-rating{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;margin-left:auto;white-space:nowrap;color:var(--muted)}
+.form-row{display:flex;gap:10px;margin-bottom:9px}
+.form-row input,.cform textarea{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-size:.85rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+.form-row input{flex:1}.form-row input:focus,.cform textarea:focus{border-color:var(--black)}
+.cform textarea{width:100%;resize:vertical;min-height:80px;margin-bottom:9px}
+.cform textarea::placeholder,.form-row input::placeholder{color:#C0BEBA}
+.form-foot{display:flex;align-items:center;justify-content:space-between}
+.form-hint{font-size:.72rem;color:var(--muted)}
+.post-btn{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.82rem;padding:9px 18px;border:none;border-radius:7px;cursor:pointer;transition:opacity .15s}
+.post-btn:hover{opacity:.8}.post-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* COMMENT */
+.comment{border-bottom:1px solid var(--border);padding:14px 0}
+.comment:last-child{border-bottom:none}
+.c-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;color:var(--muted)}
+.c-name{font-family:'Space Grotesk',sans-serif;font-size:.87rem;font-weight:600}
+.expert-badge{font-size:.63rem;font-weight:700;letter-spacing:.5px;background:#EEF3FF;color:#3B5BDB;border-radius:4px;padding:2px 6px;text-transform:uppercase;margin-left:3px}
+.c-date{font-size:.73rem;color:var(--muted)}
+.c-text{font-size:.87rem;line-height:1.65;color:#3A3835;margin-bottom:8px}
+/* quality score bar */
+
+.c-actions{display:flex;gap:12px}
+.act-btn{background:none;border:none;font-size:.74rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px;padding:0;transition:color .15s;font-family:'Inter',sans-serif}
+.act-btn:hover,.act-btn.liked{color:var(--text)}
+
+.load-more{width:100%;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:.84rem;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s;margin-top:6px;font-family:'Inter',sans-serif}
+.load-more:hover{border-color:#AAA;color:var(--text)}
+
+.state{text-align:center;padding:48px;color:var(--muted)}
+.spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--black);border-radius:50%;animation:spin .65s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+@media(max-width:600px){.nl{display:none}main{padding:0 16px;margin-top:20px}.nlp-grid{grid-template-columns:1fr 1fr}.form-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<main id="main"><div class="state"><div class="spinner"></div>Loading…</div></main>
+
+<script>
+// ── SHARED MOCK DATA — matches thesis definitions exactly ──────────────────
+const POSTS = [
+  {
+    id:1,
+    title:'Did 5G towers cause the spread of COVID-19?',
+    verdict:'false',          // True | False | Partially True | Unverified
+    certainty:'assertive',    // assertive | speculative | opinion
+    category:'Health & Medicine',
+    platform:'Twitter/X',
+    sourceUrl:'https://twitter.com/example/status/123',
+    date:'May 12, 2025', author:'anon_reporter',
+    claim:'Viral posts claimed that the rollout of 5G mobile networks was directly responsible for the COVID-19 pandemic, alleging radiation from the towers weakened immunity or transmitted the virus itself.',
+    summary:'No credible scientific evidence links 5G infrastructure to viral transmission. Multiple peer-reviewed studies confirm no biological mechanism exists.',
+    info:'WHO · Reuters Fact Check · 8 citations · Verified by 3 independent labs',
+    // Thesis §3.5 — three score components
+    scores:{ C:8, T:1, Q:6, S:3 },   // Certainty, Trueness, Quality, Aggregate
+    expertVerdict:{ label:'False', note:'Claim is physically impossible — radio waves in 5G bands cannot interact with viral particles. Multiple independent replication studies confirm this. Debunked.', expert:'Dr. Sarah K.', date:'May 15 2025' },
+    nlp:{ sentiment:'Highly Negative', confidence:'97%', toxicity:'Medium', assertiveness:'High' },
+    comments:[
+      {id:1,name:'Dr. Sarah K.',initials:'SK',expert:true,rating:9,verdict:'false',date:'May 13 2025',text:'Classic technophobia merged with pandemic fear. The physics alone disprove this — radio waves in the 5G range cannot interact with virus particles. WHO has issued multiple rebuttals.',likes:34,liked:false},
+      {id:2,name:'user_4821',initials:'U4',expert:false,rating:4,verdict:'unverified',date:'May 14 2025',text:'I still have questions. Why did 5G rollout and COVID spread happen at the same time?',likes:3,liked:false},
+      {id:3,name:'FactCheckBot',initials:'FB',expert:true,rating:9,verdict:'false',date:'May 15 2025',text:'Correlation is not causation. 5G deployment began years before 2020, and many COVID-affected areas had no 5G at all. Countries without 5G like Iran were severely hit in early 2020.',likes:61,liked:false},
+    ]
+  },
+  {
+    id:2,
+    title:'Election results were altered by voting machines',
+    verdict:'false',
+    certainty:'assertive',
+    category:'Politics & Elections',
+    platform:'Facebook',
+    sourceUrl:'https://facebook.com/posts/456',
+    date:'Apr 5, 2025', author:'concerned_citizen',
+    claim:'Multiple social media posts alleged that electronic voting machines used in the election were hacked or programmed to flip votes, citing unexplained discrepancies in reported turnout figures.',
+    summary:'Security audits across multiple states found no evidence of machine tampering. Paper trail audits confirmed reported results in every contested county.',
+    info:'CISA · AP Fact Check · 12 citations · Government certified',
+    scores:{ C:9, T:2, Q:5, S:4 },
+    expertVerdict:{ label:'False', note:'Paper trail audits across all contested districts confirmed machine-reported results. No credible forensic evidence of tampering was found in any post-election audit.', expert:'Prof. James R.', date:'Apr 9 2025' },
+    nlp:{ sentiment:'Negative', confidence:'89%', toxicity:'High', assertiveness:'High' },
+    comments:[
+      {id:1,name:'ElectionWatcher',initials:'EW',expert:false,rating:5,verdict:'unverified',date:'Apr 6 2025',text:'The audits happened, but were they fully independent? I have doubts about who funded the review process.',likes:7,liked:false},
+      {id:2,name:'Prof. James R.',initials:'JR',expert:true,rating:9,verdict:'false',date:'Apr 7 2025',text:'Having studied election security for 15 years: the paper trail audit methodology used is extremely robust. Discrepancies of the alleged scale would be statistically impossible to hide across thousands of machines.',likes:89,liked:false},
+    ]
+  },
+  {
+    id:3,
+    title:'New mRNA vaccines permanently alter human DNA',
+    verdict:'unverified',
+    certainty:'assertive',
+    category:'Health & Medicine',
+    platform:'WhatsApp',
+    sourceUrl:null,
+    date:'Mar 18, 2025', author:'health_researcher',
+    claim:'Circulating claims suggest mRNA-based vaccines contain instructions that permanently integrate into the human genome, fundamentally altering DNA of vaccinated individuals.',
+    summary:'mRNA technology does not interact with the cell nucleus where DNA is stored. However long-term studies beyond 3 years remain limited in scope.',
+    info:'NIH · Nature Journal · 9 citations · Partially verified',
+    scores:{ C:7, T:4, Q:7, S:5 },
+    expertVerdict:{ label:'Partially True', note:'The core claim (permanent DNA alteration) is false based on current biology. However, long-term immunological effects beyond 5 years remain an active research area. Verdict: Partially True with strong caveats.', expert:'Dr. Maria L.', date:'Mar 22 2025' },
+    nlp:{ sentiment:'Neutral', confidence:'74%', toxicity:'Low', assertiveness:'High' },
+    comments:[
+      {id:1,name:'BiologyGrad',initials:'BG',expert:false,rating:6,verdict:'partially true',date:'Mar 19 2025',text:'mRNA degrades quickly — it cannot reach the nucleus. Basic cell biology. The claim conflates mRNA with DNA retroviruses, which is a fundamental misunderstanding of molecular biology.',likes:22,liked:false},
+    ]
+  },
+  {
+    id:4,
+    title:'Drinking bleach eliminates viruses from the bloodstream',
+    verdict:'false',
+    certainty:'assertive',
+    category:'Health & Medicine',
+    platform:'Telegram',
+    sourceUrl:'https://t.me/channel/789',
+    date:'Feb 2, 2025', author:'anon_tipster',
+    claim:'A Telegram channel promoted the claim that drinking diluted bleach or chlorine dioxide solution kills viruses in the bloodstream and acts as a universal cure for viral infections.',
+    summary:'Ingesting bleach is acutely toxic and causes severe chemical burns. No evidence supports any therapeutic effect. This claim is life-threatening misinformation.',
+    info:'CDC · WHO · FDA · 15 citations · Dangerous misinformation',
+    scores:{ C:10, T:1, Q:4, S:2 },
+    expertVerdict:{ label:'False', note:'Medically dangerous. Chlorine dioxide is a registered pesticide. Ingestion causes acute chemical burns to the gastrointestinal tract. No therapeutic mechanism exists. Report and remove immediately.', expert:'Dr. Ana P.', date:'Feb 5 2025' },
+    nlp:{ sentiment:'Highly Negative', confidence:'99%', toxicity:'Very High', assertiveness:'High' },
+    comments:[
+      {id:1,name:'Dr. Maria L.',initials:'ML',expert:true,rating:10,verdict:'false',date:'Feb 3 2025',text:'As an ER physician I have treated patients who acted on this advice. This is life-threatening misinformation. If you see someone promoting this, report it immediately to platform authorities.',likes:210,liked:false},
+    ]
+  },
+  {
+    id:5,
+    title:'Climate models may overestimate warming by up to 50%',
+    verdict:'unverified',
+    certainty:'speculative',
+    category:'Science & Technology',
+    platform:'News website',
+    sourceUrl:'https://example-news.com/climate-article',
+    date:'Jan 9, 2025', author:'climate_skeptic_99',
+    claim:'A blog post, later picked up by news aggregators, claimed a meta-analysis showed mainstream climate models consistently overpredicted global temperature increases by 50% compared to observed data.',
+    summary:'Some regional models have shown overestimates, but the global average trend remains robust across independent methodologies and is confirmed by satellite data.',
+    info:'IPCC · Nature Climate Change · 7 citations · Disputed by experts',
+    scores:{ C:4, T:5, Q:6, S:5 },
+    expertVerdict:{ label:'Unverified', note:'The original paper was a non-peer-reviewed preprint. Regional model variance is real but the 50% global figure is not supported by the cited sources. Unverified pending peer review.', expert:'Dr. Ana P.', date:'Jan 15 2025' },
+    nlp:{ sentiment:'Negative', confidence:'68%', toxicity:'Low', assertiveness:'Medium' },
+    comments:[
+      {id:1,name:'ClimateNerd',initials:'CN',expert:false,rating:5,verdict:'unverified',date:'Jan 10 2025',text:'The original paper was a preprint, not peer reviewed. The methodology cherry-picked specific model runs from a non-representative subset of CMIP6 models.',likes:17,liked:false},
+      {id:2,name:'Dr. Ana P.',initials:'AP',expert:true,rating:7,verdict:'unverified',date:'Jan 11 2025',text:'There is genuine scientific debate about model precision at regional scales. But the 50% global claim misrepresents the literature — global mean surface temperature trends have been well-calibrated by independent satellite datasets.',likes:45,liked:false},
+    ]
+  },
+  {
+    id:6,
+    title:'Mediterranean diet reduces dementia risk by 23%',
+    verdict:'true',
+    certainty:'assertive',
+    category:'Health & Medicine',
+    platform:'News website',
+    sourceUrl:'https://pubmed.ncbi.nlm.nih.gov/example',
+    date:'Dec 3, 2024', author:'science_digest',
+    claim:'A widely shared article reported that adherence to a Mediterranean-style diet was associated with a 23% reduction in dementia risk over a 10-year longitudinal follow-up study.',
+    summary:'A 10-year longitudinal study found significant correlation between Mediterranean diet adherence and reduced cognitive decline markers, consistent with multiple prior smaller trials.',
+    info:'Lancet Neurology · PubMed · 11 citations · Peer reviewed',
+    scores:{ C:9, T:8, Q:9, S:9 },
+    expertVerdict:{ label:'True', note:'Study design is robust — prospective longitudinal with 60,000 participants, pre-registered methodology, and results consistent with 3 prior meta-analyses. The 23% relative risk reduction is well-supported.', expert:'Dr. Sarah K.', date:'Dec 7 2024' },
+    nlp:{ sentiment:'Positive', confidence:'92%', toxicity:'None', assertiveness:'High' },
+    comments:[
+      {id:1,name:'NutritionMD',initials:'NM',expert:true,rating:9,verdict:'true',date:'Dec 4 2024',text:'The study is well-designed. The effect size is consistent with earlier smaller trials. The 23% figure is a relative risk reduction — important context for lay readers who may interpret it as absolute risk.',likes:38,liked:false},
+      {id:2,name:'reader_102',initials:'R1',expert:false,rating:8,verdict:'true',date:'Dec 5 2024',text:'Finally something positive and well sourced! Good to see credible health research being shared rather than panic-inducing claims.',likes:12,liked:false},
+    ]
+  },
+];
+
+// ── HELPERS ────────────────────────────────────────────────────────────────
+function verdictColor(v){
+  return{true:'#1F6B3A',false:'#C8281A','partially true':'#8A6D00',unverified:'#555'}[v.toLowerCase()]||'#555';
+}
+function verdictBg(v){
+  return{true:'#EDF7F0',false:'#FDE8E7','partially true':'#FFF8E1',unverified:'#F2F2F2'}[v.toLowerCase()]||'#F2F2F2';
+}
+function certaintyColor(c){
+  return{assertive:'#1F6B3A',speculative:'#8A6D00',opinion:'#555'}[c]||'#555';
+}
+function certaintyBg(c){
+  return{assertive:'#EDF7F0',speculative:'#FFF8E1',opinion:'#F2F2F2'}[c]||'#F2F2F2';
+}
+function scoreColor(s){
+  if(s>=7)return'#1F6B3A';
+  if(s>=4)return'#8A6D00';
+  return'#C8281A';
+}
+function hostLabel(url){
+  try{
+    const h=new URL(url).hostname.replace('www.','');
+    if(h.includes('twitter')||h.includes('x.com'))return'Twitter/X';
+    if(h.includes('facebook'))return'Facebook';
+    if(h.includes('t.me'))return'Telegram';
+    if(h.includes('pubmed'))return'PubMed';
+    return h.split('.').slice(-2).join('.');
+  }catch{return'Source'}
+}
+function avgRating(comments){
+  const rated=comments.filter(c=>c.rating!=null);
+  if(!rated.length)return'—';
+  return(rated.reduce((a,c)=>a+c.rating,0)/rated.length).toFixed(1);
+}
+
+let curRating=0; // kept for compatibility
+const newComments={};
+
+function render(p){
+  const all=[...p.comments,...(newComments[p.id]||[])];
+  const sc=p.scores;
+  const vCol=verdictColor(p.verdict),vBg=verdictBg(p.verdict);
+  const cCol=certaintyColor(p.certainty),cBg=certaintyBg(p.certainty);
+
+  const srcBanner=p.sourceUrl
+    ?`<div class="src-banner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span style="color:var(--muted);flex-shrink:0">Original source:</span><a href="${p.sourceUrl}" target="_blank" rel="noopener">${hostLabel(p.sourceUrl)}</a><svg class="ext" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>`
+    :`<div class="src-banner" style="color:var(--muted);font-size:.81rem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>No source URL was provided by the reporter.</div>`;
+
+  document.getElementById('main').innerHTML=`
+  <a class="back" href="results.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to browse</a>
+
+  <div class="tags">
+    <span class="tag" style="background:${vBg};color:${vCol};border-color:${vCol}44">${{true:'True',false:'False','partially true':'Partially True',unverified:'Unverified'}[p.verdict]||p.verdict}</span>
+    <span class="tag" style="background:${cBg};color:${cCol};border-color:${cCol}44">${p.certainty}</span>
+    <span class="tag" style="background:#F2F2F2;color:#555;border-color:#DDD">${p.category}</span>
+    <span class="tag" style="background:#F2F2F2;color:#555;border-color:#DDD">${p.platform}</span>
+  </div>
+  <h1>${p.title}</h1>
+  <div class="meta">
+    <span>${p.date}</span>
+    <span>·</span><span>Reported by <b>${p.author}</b></span>
+    <span>·</span><span>Community rating: <b>${avgRating(all)}/10</b> (${all.length} review${all.length!==1?'s':''})</span>
+  </div>
+
+  ${srcBanner}
+
+  <div class="band amber">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div class="band-label" style="margin-bottom:0">Summary</div>
+      <span id="score-num" style="font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;color:var(--muted)">Score: <b style="color:inherit"></b></span>
+    </div>
+    ${p.summary}
+  </div>
+  <div class="band green"><div class="band-label">Sources & citations</div>${p.info}</div>
+
+  <!-- ORIGINAL CLAIM -->
+  <div class="sec">Original claim</div>
+  <div class="claim">"${p.claim}"</div>
+
+  <!-- NLP ANALYSIS -->
+  <div class="sec">NLP analysis</div>
+  <div class="nlp-grid">
+    <div class="nlp-item"><div class="nlp-val">${p.nlp.sentiment}</div><div class="nlp-lbl">Sentiment</div></div>
+    <div class="nlp-item"><div class="nlp-val">${p.nlp.confidence}</div><div class="nlp-lbl">Model confidence</div></div>
+    <div class="nlp-item"><div class="nlp-val">${p.nlp.toxicity}</div><div class="nlp-lbl">Toxicity level</div></div>
+    <div class="nlp-item"><div class="nlp-val">${p.nlp.assertiveness}</div><div class="nlp-lbl">Assertiveness</div></div>
+  </div>
+
+  <!-- RUMOR VARIANTS / MUTATIONS -->
+  <div class="sec">Known variants & mutations (Thesis §1.5)</div>
+  <div class="variants-box">
+    <div class="variant"><span class="v-platform">Twitter/X</span><span class="v-text">"${p.title.toLowerCase()}"</span></div>
+    <div class="variant"><span class="v-platform">WhatsApp</span><span class="v-text">Voice note: shortened version of the claim, stripped of context</span></div>
+    <div class="variant"><span class="v-platform">Meme</span><span class="v-text">Image with overlaid text exaggerating the original claim (Sharpening effect)</span></div>
+  </div>
+
+  <!-- EXPERT VERDICT -->
+  <div class="sec">Expert verdict — final authoritative decision (Layer 3)</div>
+  <div class="expert-box">
+    <div class="expert-header">
+      <div class="expert-avatar">${p.expertVerdict.expert.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+      <div><div class="expert-name">${p.expertVerdict.expert}</div><div class="expert-role">Verified Expert · Peer reviewer</div></div>
+      <span class="expert-verdict-badge" style="background:${vBg};color:${vCol}">${p.expertVerdict.label}</span>
+    </div>
+    <div class="expert-note">${p.expertVerdict.note}</div>
+    <div class="expert-date">Validated on ${p.expertVerdict.date}</div>
+  </div>
+
+  <hr/>
+
+  <!-- COMMENTS -->
+  <div class="comments-header">
+    <h2>Community Reviews <span style="font-weight:400;color:var(--muted)">(${all.length})</span></h2>
+    <select class="sort-sel" onchange="sortComments(this.value,${p.id})">
+      <option value="top">Top rated</option>
+      <option value="new">Newest</option>
+    </select>
+  </div>
+
+  <div class="cform">
+    <div class="rating-row">
+      <label>Your rating:</label>
+      <input class="rating-input" type="number" id="new-rating" min="0" max="10" placeholder="—" title="0 = Definitely false · 10 = Definitely true"/>
+      <span style="font-size:.78rem;color:var(--muted)">/ 10 &nbsp;<span style="font-size:.72rem;opacity:.7">(0 = false · 10 = true)</span></span>
+      <label style="margin-left:4px">Your verdict:</label>
+      <select class="verdict-select" id="new-verdict">
+        <option value="" disabled selected>Select verdict…</option>
+        <option value="true">True</option>
+        <option value="false">False</option>
+        <option value="unverified">Unverified</option>
+        <option value="partially true">Partially True</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <input type="text" id="new-name" placeholder="Your name (optional)"/>
+      <input type="email" id="new-email" placeholder="Email (optional, not shown)"/>
+    </div>
+    <textarea id="new-text" placeholder="Share your analysis, evidence, or perspective. Well-reasoned comments with sources receive higher quality scores." oninput="togglePost()"></textarea>
+    <div class="form-foot">
+      <span class="form-hint">Be respectful and evidence-based.</span>
+      <button class="post-btn" id="post-btn" onclick="postComment(${p.id})" disabled>Post review</button>
+    </div>
+  </div>
+
+  <div id="comments-list">${renderComments(all)}</div>
+  ${all.length>3?`<button class="load-more" onclick="this.style.display='none'">Load more reviews</button>`:''}
+  `;
+
+  // animate score bars
+  requestAnimationFrame(()=>{
+    const col=scoreColor(sc.S);
+    const scoreEl=document.getElementById('score-num');
+    if(scoreEl){
+      scoreEl.style.color=col;
+      const b=scoreEl.querySelector('b');
+      if(b)b.textContent=sc.S+'/10';
+    }
+  });
+}
+
+function verdictBadge(v){
+  if(!v)return'';
+  const cfg={true:{bg:'#EDF7F0',col:'#1F6B3A',label:'True'},false:{bg:'#FDE8E7',col:'#C8281A',label:'False'},unverified:{bg:'#F2F2F2',col:'#555',label:'Unverified'},'partially true':{bg:'#FFF8E1',col:'#8A6D00',label:'Partially True'}}[v.toLowerCase()]||{bg:'#F2F2F2',col:'#555',label:v};
+  return`<span class="c-verdict" style="background:${cfg.bg};color:${cfg.col}">${cfg.label}</span>`;
+}
+
+function renderComments(comments){
+  if(!comments.length)return'<p style="color:var(--muted);font-size:.87rem;padding:20px 0">No reviews yet — be the first.</p>';
+  return comments.map(c=>{
+    const ratingHTML=c.rating?`<span class="c-rating" style="color:${scoreColor(c.rating)}">${c.rating}/10</span>`:'';
+    return`<div class="comment" id="c${c.id}">
+      <div class="c-top">
+        <div class="avatar">${c.initials}</div>
+        <span class="c-name">${c.name}${c.expert?'<span class="expert-badge">Expert</span>':''}</span>
+        ${verdictBadge(c.verdict||'')}
+        ${ratingHTML}
+        <span class="c-date">${c.date}</span>
+      </div>
+      <p class="c-text">${c.text}</p>
+      <div class="c-actions">
+        <button class="act-btn${c.liked?' liked':''}" onclick="like(${c.id},this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="${c.liked?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          <span class="lk">${c.likes}</span> helpful
+        </button>
+        <button class="act-btn" onclick="alert('Flagged for review.')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Flag</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togglePost(){document.getElementById('post-btn').disabled=!document.getElementById('new-text').value.trim();}
+
+function postComment(pid){
+  const name=document.getElementById('new-name').value.trim()||'Anonymous';
+  const text=document.getElementById('new-text').value.trim();
+  if(!text)return;
+  const ratingVal=parseInt(document.getElementById('new-rating').value)||null;
+  const verdictVal=document.getElementById('new-verdict').value||null;
+  const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'AN';
+  const c={id:Date.now(),name,initials,expert:false,
+    rating:ratingVal,verdict:verdictVal,
+    date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
+    text,likes:0,liked:false};
+  if(!newComments[pid])newComments[pid]=[];
+  newComments[pid].push(c);
+  const p=POSTS.find(x=>x.id===pid);
+  render(p);
+  setTimeout(()=>document.getElementById('comments-list').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+
+function like(cid,btn){
+  // find comment across all posts
+  for(const p of POSTS){
+    const c=[...p.comments,...(newComments[p.id]||[])].find(x=>x.id===cid);
+    if(c){c.liked=!c.liked;c.likes+=c.liked?1:-1;btn.querySelector('.lk').textContent=c.likes;btn.classList.toggle('liked',c.liked);btn.querySelector('svg').setAttribute('fill',c.liked?'currentColor':'none');return;}
+  }
+}
+
+function sortComments(mode,pid){
+  const p=POSTS.find(x=>x.id===pid);
+  const all=[...p.comments,...(newComments[pid]||[])];
+  const sorted=mode==='top'?[...all].sort((a,b)=>b.likes-a.likes):[...all].sort((a,b)=>b.id-a.id);
+  document.getElementById('comments-list').innerHTML=renderComments(sorted);
+}
+
+const id=parseInt(new URLSearchParams(location.search).get('id'));
+const post=POSTS.find(p=>p.id===id);
+if(post){document.title=post.title+' — Rumify';render(post);}
+else document.getElementById('main').innerHTML='<a class="back" href="results.html">← Back</a><div class="state"><h3>Rumor not found</h3></div>';
+</script>
+<script src="nav.js"></script>
+<script>injectNav('browse');</script>
+</body>
+</html>

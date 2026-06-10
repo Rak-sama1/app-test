@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>How It Works — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+
+
+
+
+
+main{max-width:760px;margin:52px auto 100px;padding:0 24px}
+.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:13px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.4px;margin-bottom:12px}
+.page-lead{font-size:.93rem;color:var(--muted);line-height:1.75;margin-bottom:52px;max-width:580px}
+
+/* PIPELINE STEPS */
+.pipeline{display:flex;flex-direction:column;gap:0;margin-bottom:52px}
+.step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--border);flex-shrink:0;width:36px;line-height:1}
+.step-body{flex:1}
+.step-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:5px}
+.step-desc{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:10px}
+.step-detail{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.83rem;color:#3A3835;line-height:1.6}
+.step-badge{display:inline-block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:3px 8px;border-radius:4px;margin-top:8px}
+
+/* SCORE FORMULA */
+.formula-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:36px}
+.formula-title{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:600;margin-bottom:16px}
+.formula{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;text-align:center;padding:16px;background:#F2F2F0;border-radius:8px;margin-bottom:16px;letter-spacing:.5px}
+.formula-vars{display:flex;flex-direction:column;gap:8px}
+.fv-row{display:flex;gap:10px;font-size:.83rem}
+.fv-sym{font-family:'Space Grotesk',sans-serif;font-weight:700;width:20px;flex-shrink:0}
+.fv-def{color:var(--muted);line-height:1.5}
+
+/* COMPARISON TABLE */
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.compare-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:40px}
+.compare-table th{text-align:left;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:8px 12px;border-bottom:2px solid var(--border)}
+.compare-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .platform-col{font-weight:600;color:var(--text);white-space:nowrap}
+.check{color:#1F6B3A;font-weight:700}
+.cross{color:#C8281A;font-weight:700}
+.partial{color:#8A6D00;font-weight:700}
+
+/* GLOSSARY */
+.glossary{display:flex;flex-direction:column;gap:12px}
+.gitem{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.gterm{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:4px}
+.gdef{font-size:.84rem;color:var(--muted);line-height:1.6}
+.gdiff{font-size:.78rem;color:#3A3835;margin-top:5px;font-style:italic}
+
+@media(max-width:600px){.nl{display:none}main{padding:0 16px;margin-top:36px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Methodology · Thesis Chapter 3</p>
+  <h1 class="page-title">How Rumify Works</h1>
+  <p class="page-lead">Rumify uses a 3-layer hybrid architecture that combines automated NLP, community participation, and expert validation. Each layer feeds into the next, and expert decisions loop back to improve the AI model over time.</p>
+
+  <!-- PIPELINE -->
+  <div class="pipeline">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">User submits or searches a claim</div>
+        <div class="step-desc">A user reports a suspicious headline, article, or social media post. The system classifies the query — is it a rumor topic? — before retrieving and ranking results.</div>
+        <div class="step-detail">The search engine uses semantic matching, not keyword matching, to identify rumor variants even when phrased differently. This accounts for the <b>mutation and leveling</b> of rumors described in Allport & Postman's laws .</div>
+        <span class="step-badge" style="background:#F2F2F2;color:#555">Use case: Query Topic</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Layer 1 — AI Evaluation Module</div>
+        <div class="step-desc">The NLP pipeline processes the text and assigns three sub-scores: Certainty (C), Trueness (T), and Feedback Quality (Q). These are combined into an aggregate score S.</div>
+        <div class="step-detail"><b>Certainty (C)</b> is the highest-weighted factor. Assertive claims ("X is happening") are prioritised over speculative ones ("X may happen") — which are harder to evaluate and less likely to cause harm even if false.<br><br><b>Trueness (T)</b> starts as the ML model's prior belief, then updates via Bayesian averaging as community votes accumulate.<br><br><b>Models used:</b> BERT-based transformer for contextual understanding, SVM and LSTM as baseline comparisons .</div>
+        <span class="step-badge" style="background:#EEF3FF;color:#3B5BDB">Automated · BERT · LSTM · SVM</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Layer 2 — Community Verification Module</div>
+        <div class="step-desc">Users vote, comment, and attach evidence. Every contribution is weighted by the user's dynamic reputation score — not treated equally.</div>
+        <div class="step-detail">Reputation scores are computed using the <b>IARR algorithm</b> (Iterative Algorithm with Reputation Redistribution), a modified version of the Pearson Correlation-based method. Users whose votes historically align with expert verdicts receive higher weight. Users with few ratings are prevented from unduly influencing results via logarithmic scaling .<br><br>Comment quality is evaluated across 3 dimensions: <b>text correctness</b> (grammar, clarity), <b>thoroughness</b> (depth, detail), and <b>reasoning with evidence</b> (sources, logic). These feed into the Q score.</div>
+        <span class="step-badge" style="background:#FFF8E1;color:#8A6D00">Participatory · IARR · Bayesian Averaging</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Layer 3 — Expert Validation Module</div>
+        <div class="step-desc">Verified domain experts review the AI output and community consensus, then issue the final authoritative verdict: True, False, Partially True, or Unverified.</div>
+        <div class="step-detail">Expert decisions are timestamped, stored, and publicly visible. They feed back into: (1) AI retraining as new ground-truth labels, (2) community reputation recalibration — users whose votes matched the expert gain credibility, those who didn't lose it .</div>
+        <span class="step-badge" style="background:#EDF7F0;color:#1F6B3A">Authoritative · Traceable · Feedback loop</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORM COMPARISON -->
+  <div class="sec-title">How Rumify compares to existing platforms</div>
+  <table class="compare-table">
+    <thead><tr><th>Platform</th><th>AI detection</th><th>Community</th><th>Expert</th><th>Score breakdown</th><th>Open</th></tr></thead>
+    <tbody>
+      <tr><td class="platform-col">Rumify</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓ C·T·Q</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td class="platform-col">X Community Notes</td><td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+      <tr><td class="platform-col">Facebook 3rd-party</td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+      <tr><td class="platform-col">Fatabyyano</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="partial">~</span></td></tr>
+      <tr><td class="platform-col">FactCheck.org</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td class="platform-col">Reddit moderation</td><td><span class="partial">~</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- GLOSSARY -->
+  <div class="sec-title">Glossary — Rumor vs Misinformation vs Disinformation (Thesis Table 1.1)</div>
+  <div class="glossary">
+    <div class="gitem"><div class="gterm">Rumor</div><div class="gdef">Unverified information shared by individuals who typically believe it to be true. Not inherently false — some rumors are later confirmed.</div><div class="gdiff">Key distinction: shared in good faith, without secure evidence.</div></div>
+    <div class="gitem"><div class="gterm">Fake News</div><div class="gdef">Deliberately fabricated content presented as legitimate news, with intent to deceive or manipulate.</div><div class="gdiff">Key distinction: intentional deception, journalistic format.</div></div>
+    <div class="gitem"><div class="gterm">Misinformation</div><div class="gdef">Incorrect or false information spread without malicious intent — the sharer genuinely believes it.</div><div class="gdiff">Key distinction: false content, no harmful intent.</div></div>
+    <div class="gitem"><div class="gterm">Disinformation</div><div class="gdef">False information deliberately created and disseminated to deceive, often for political or financial gain.</div><div class="gdiff">Key distinction: both false and intentional.</div></div>
+    <div class="gitem"><div class="gterm">Satire / Spoof</div><div class="gdef">Jokes or parodies misinterpreted as real information. Harmful when removed from context and shared as fact.</div><div class="gdiff">Key distinction: originally humorous, dangerous when decontextualised.</div></div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>injectNav('how');</script>
+</body>
+</html>

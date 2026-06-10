@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Login — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{height:56px;background:rgba(247,246,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 48px;gap:28px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.3px;margin-right:auto;color:var(--text);text-decoration:none}.logo span{color:var(--red)}
+.nl{font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .15s}.nl:hover{color:var(--text)}
+.gh{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;background:var(--black);color:var(--white);border:none;padding:7px 16px;border-radius:6px;cursor:pointer;text-decoration:none}.gh:hover{opacity:.78}
+
+.page{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:36px 40px;width:100%;max-width:420px}
+
+/* TABS */
+.tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:28px}
+.tab{flex:1;padding:10px 0;font-family:'Space Grotesk',sans-serif;font-size:.87rem;font-weight:600;text-align:center;border:none;background:none;cursor:pointer;color:var(--muted);transition:all .15s}
+.tab+.tab{border-left:1px solid var(--border)}
+.tab.active{background:var(--black);color:var(--white)}
+
+.panel{display:none}.panel.active{display:block}
+.panel-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:4px;letter-spacing:-.3px}
+.panel-sub{font-size:.84rem;color:var(--muted);margin-bottom:24px;line-height:1.55}
+
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.76rem;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+.field input::placeholder{color:#C0BEBA}
+.field input:focus,.field select:focus{border-color:var(--black);background:var(--white)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.show-pass{position:relative}
+.show-pass input{padding-right:40px}
+.show-pass button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem;padding:0}
+
+.forgot{font-size:.78rem;color:var(--muted);text-decoration:none;float:right;margin-top:-10px;margin-bottom:16px;display:block}.forgot:hover{color:var(--text)}
+
+.submit{width:100%;background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.93rem;padding:13px;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s;margin-top:4px}
+.submit:hover{opacity:.82}
+
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.78rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.social-btn{width:100%;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:11px;font-family:'Inter',sans-serif;font-size:.87rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:border-color .15s;margin-bottom:8px;color:var(--text)}
+.social-btn:hover{border-color:#AAA}
+
+.bottom-link{text-align:center;font-size:.82rem;color:var(--muted);margin-top:20px}
+.bottom-link a{color:var(--text);text-decoration:none;font-weight:600}.bottom-link a:hover{text-decoration:underline}
+
+/* Expert apply banner */
+.expert-banner{background:#EEF3FF;border:1px solid #C5D5F5;border-radius:9px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;margin-top:18px}
+.expert-banner-icon{font-size:1.2rem;flex-shrink:0}
+.expert-banner-title{font-family:'Space Grotesk',sans-serif;font-size:.87rem;font-weight:600;color:#1E3A8A;margin-bottom:3px}
+.expert-banner-desc{font-size:.78rem;color:#3B5BDB;line-height:1.5}
+.expert-banner a{color:#1E3A8A;font-weight:600;text-decoration:none}.expert-banner a:hover{text-decoration:underline}
+
+/* Strength meter */
+.strength-bar{height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden}
+.strength-fill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0}
+.strength-label{font-size:.7rem;color:var(--muted);margin-top:3px}
+
+@media(max-width:480px){nav{padding:0 16px}.nl{display:none}.card{padding:28px 22px}.field-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Sign in</button>
+      <button class="tab" onclick="switchTab('signup')">Create account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="panel active" id="panel-login">
+      <h1 class="panel-title">Welcome back</h1>
+      <p class="panel-sub">Sign in to vote, comment, and track your reputation score.</p>
+      <div class="field"><label>Email</label><input type="email" id="l-email" placeholder="you@example.com"/></div>
+      <div class="field">
+        <label>Password</label>
+        <div class="show-pass">
+          <input type="password" id="l-pass" placeholder="••••••••"/>
+          <button onclick="togglePass('l-pass',this)">Show</button>
+        </div>
+      </div>
+      <a class="forgot" href="#">Forgot password?</a>
+      <button class="submit" onclick="login()">Sign in</button>
+      <div class="divider">or continue with</div>
+      <button class="social-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+      <div class="bottom-link">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up</a></div>
+      <div class="expert-banner">
+        <div class="expert-banner-icon">🎓</div>
+        <div>
+          <div class="expert-banner-title">Are you a domain expert?</div>
+          <div class="expert-banner-desc">Apply to become a verified expert reviewer. <a href="expert-apply.html">Apply here →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="panel" id="panel-signup">
+      <h1 class="panel-title">Create account</h1>
+      <p class="panel-sub">Join the community. Vote, comment, and help fight misinformation.</p>
+      <div class="field-row">
+        <div class="field"><label>First name</label><input type="text" id="s-first" placeholder="Jane"/></div>
+        <div class="field"><label>Last name</label><input type="text" placeholder="Doe"/></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="s-user" placeholder="@username" oninput="checkUser(this)"/>
+        <div id="user-check" style="font-size:.72rem;margin-top:4px"></div>
+      </div>
+      <div class="field">
+        <label>Area of expertise (optional)</label>
+        <select>
+          <option value="" disabled selected>Select your field…</option>
+          <option>Health & Medicine</option>
+          <option>Politics & Law</option>
+          <option>Science & Technology</option>
+          <option>Climate & Environment</option>
+          <option>Media & Journalism</option>
+          <option>Economics & Finance</option>
+          <option>Other / General public</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="show-pass">
+          <input type="password" id="s-pass" placeholder="Min. 8 characters" oninput="strengthCheck(this.value)"/>
+          <button onclick="togglePass('s-pass',this)">Show</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="str-fill"></div></div>
+        <div class="strength-label" id="str-label"></div>
+      </div>
+      <div class="field" style="display:flex;align-items:flex-start;gap:9px">
+        <input type="checkbox" id="terms" style="width:auto;margin-top:3px;flex-shrink:0"/>
+        <label for="terms" style="font-size:.81rem;color:var(--muted);text-transform:none;letter-spacing:0;line-height:1.55">I agree to the <a href="#" style="color:var(--text)">Terms of Service</a> and <a href="#" style="color:var(--text)">Privacy Policy</a></label>
+      </div>
+      <button class="submit" onclick="signup()">Create account</button>
+      <div class="divider">or</div>
+      <button class="social-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Sign up with Google
+      </button>
+      <div class="bottom-link">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></div>
+      <div class="expert-banner">
+        <div class="expert-banner-icon">🎓</div>
+        <div>
+          <div class="expert-banner-title">Are you a researcher or expert?</div>
+          <div class="expert-banner-desc">After creating your account, you can <a href="expert-apply.html">apply for expert status</a> with proof of credentials.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function switchTab(id){
+  ['login','signup'].forEach(t=>{document.getElementById('panel-'+t).classList.toggle('active',t===id);});
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',(i===0&&id==='login')||(i===1&&id==='signup')));
+}
+function togglePass(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'Show':'Hide';}
+function checkUser(el){
+  const v=el.value.trim();
+  const el2=document.getElementById('user-check');
+  if(!v){el2.textContent='';return;}
+  if(v.length<3){el2.style.color='#C8281A';el2.textContent='Too short';return;}
+  // simulate availability check
+  const taken=['admin','expert','user','rumify'];
+  if(taken.includes(v.toLowerCase())){el2.style.color='#C8281A';el2.textContent='Username taken';}
+  else{el2.style.color='#1F6B3A';el2.textContent='Available ✓';}
+}
+function strengthCheck(v){
+  const fill=document.getElementById('str-fill');
+  const lbl=document.getElementById('str-label');
+  let score=0;
+  if(v.length>=8)score++;if(v.length>=12)score++;
+  if(/[A-Z]/.test(v))score++;if(/[0-9]/.test(v))score++;if(/[^a-zA-Z0-9]/.test(v))score++;
+  const levels=[{w:'0%',c:'',t:''},{w:'25%',c:'#C8281A',t:'Weak'},{w:'50%',c:'#E67E22',t:'Fair'},{w:'75%',c:'#8A6D00',t:'Good'},{w:'100%',c:'#1F6B3A',t:'Strong'}];
+  const l=levels[Math.min(score,4)];
+  fill.style.width=l.w;fill.style.background=l.c;lbl.style.color=l.c;lbl.textContent=l.t;
+}
+function login(){
+  const e=document.getElementById('l-email').value.trim();
+  const p=document.getElementById('l-pass').value;
+  if(!e||!p){alert('Please fill in all fields.');return;}
+  let user;
+  if(e.toLowerCase().includes('admin')){
+    user={name:'Admin User',email:e,role:'admin',initials:'A'};
+  } else if(e.toLowerCase().includes('expert')){
+    user={name:'Dr. Sarah K.',email:e,role:'expert',initials:'SK'};
+  } else {
+    const parts=e.split('@')[0].split(/[\._\-]/);
+    const name=parts.map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' ')||'User';
+    const initials=parts.map(function(w){return w.charAt(0).toUpperCase();}).join('').slice(0,2);
+    user={name:name,email:e,role:'user',initials:initials};
+  }
+  localStorage.setItem('rsUser',JSON.stringify(user));
+  if(user.role==='admin') window.location.href='dashboard-admin.html';
+  else if(user.role==='expert') window.location.href='dashboard-expert.html';
+  else window.location.href='results.html';
+}
+function signup(){
+  if(!document.getElementById('terms').checked){alert('Please accept the Terms of Service.');return;}
+  const first=(document.getElementById('s-first').value.trim()||'User');
+  const initials=first.slice(0,2).toUpperCase();
+  const user={name:first,email:'',role:'user',initials:initials};
+  localStorage.setItem('rsUser',JSON.stringify(user));
+  window.location.href='results.html';
+}
+</script>
+<script src="nav.js"></script>
+<script>injectNav('login');</script>
+</body>
+</html>

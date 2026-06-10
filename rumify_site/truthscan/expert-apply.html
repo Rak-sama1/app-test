@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Apply as Expert — Rumify</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F3;--white:#fff;--text:#111110;--muted:#888580;--border:#E2E0DB;--black:#111110;--red:#C8281A}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)}
+nav{height:56px;background:rgba(247,246,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 48px;gap:28px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.3px;margin-right:auto;color:var(--text);text-decoration:none}.logo span{color:var(--red)}
+.nl{font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .15s}.nl:hover{color:var(--text)}
+.gh{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;background:var(--black);color:var(--white);border:none;padding:7px 16px;border-radius:6px;cursor:pointer;text-decoration:none}.gh:hover{opacity:.78}
+
+main{max-width:620px;margin:44px auto 80px;padding:0 24px}
+.page-header{margin-bottom:32px}
+.eyebrow{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:12px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
+.page-sub{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+/* PROGRESS */
+.progress{display:flex;gap:0;margin-bottom:36px}
+.prog-step{flex:1;text-align:center;position:relative}
+.prog-step::after{content:'';position:absolute;top:14px;left:50%;right:-50%;height:2px;background:var(--border);z-index:0}
+.prog-step:last-child::after{display:none}
+.prog-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 7px;font-size:.75rem;font-weight:700;position:relative;z-index:1;font-family:'Space Grotesk',sans-serif}
+.prog-dot.done{background:var(--black);border-color:var(--black);color:var(--white)}
+.prog-dot.active{background:var(--white);border-color:var(--black);color:var(--black)}
+.prog-label{font-size:.7rem;color:var(--muted)}
+
+/* STEPS */
+.step{display:none}.step.active{display:block}
+.step-title{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:5px}
+.step-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:24px}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.76rem;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#C0BEBA}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--black)}
+.field textarea{resize:vertical;min-height:90px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--border);border-radius:8px;background:var(--white);padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:border-color .2s;text-align:center;position:relative;margin-bottom:8px}
+.upload-zone:hover{border-color:#AAA}
+.upload-zone.has-file{border-style:solid;border-color:var(--black)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:1.5rem}
+.upload-title{font-family:'Space Grotesk',sans-serif;font-size:.87rem;font-weight:600}
+.upload-sub{font-size:.74rem;color:var(--muted)}
+.file-list{display:flex;flex-direction:column;gap:6px}
+.file-item{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:.81rem}
+.file-icon{font-size:.9rem}
+.file-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-rm{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;flex-shrink:0}.file-rm:hover{color:var(--red)}
+
+/* PROOFS LIST */
+.proof-types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.proof-type{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer;transition:all .15s}
+.proof-type:hover,.proof-type.on{border-color:var(--black);background:#F5F4F1}
+.proof-type-icon{font-size:1.1rem;margin-bottom:5px}
+.proof-type-label{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;margin-bottom:2px}
+.proof-type-desc{font-size:.72rem;color:var(--muted)}
+
+/* NAV BUTTONS */
+.btn-row{display:flex;gap:10px;margin-top:24px}
+.btn-back{flex:1;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:border-color .15s}.btn-back:hover{border-color:#AAA}
+.btn-next{flex:2;background:var(--black);color:var(--white);border:none;border-radius:8px;padding:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:opacity .15s}.btn-next:hover{opacity:.82}
+
+/* REVIEW BOX */
+.review-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.review-row{display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--border)}
+.review-row:last-child{border-bottom:none}
+.review-key{color:var(--muted)}
+.review-val{font-weight:500;text-align:right;max-width:60%}
+
+/* SUCCESS */
+.success{display:none;text-align:center;padding:52px 0}
+.success-emoji{font-size:3rem;margin-bottom:16px}
+.success h2{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.success p{font-size:.87rem;color:var(--muted);line-height:1.65;margin-bottom:6px;max-width:380px;margin-left:auto;margin-right:auto}
+.success-timeline{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:20px auto;max-width:360px;text-align:left}
+.tl-item{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.tl-text{font-size:.82rem;line-height:1.5}
+.tl-time{font-size:.73rem;color:var(--muted)}
+.back-link{font-size:.85rem;color:var(--text);text-decoration:none;font-weight:500;border-bottom:1px solid var(--border);padding-bottom:2px}.back-link:hover{border-color:var(--text)}
+
+@media(max-width:500px){nav{padding:0 16px}.nl{display:none}main{padding:0 16px;margin-top:32px}.field-row,.proof-types{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="page-header" id="page-header">
+    <p class="eyebrow">Expert program</p>
+    <h1 class="page-title">Apply to become a verified expert</h1>
+    <p class="page-sub">Verified experts issue the final authoritative verdict on rumors. Applications are reviewed by the admin team — approval typically takes 3–5 business days.</p>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress" id="progress">
+    <div class="prog-step"><div class="prog-dot active" id="dot-1">1</div><div class="prog-label">Profile</div></div>
+    <div class="prog-step"><div class="prog-dot" id="dot-2">2</div><div class="prog-label">Credentials</div></div>
+    <div class="prog-step"><div class="prog-dot" id="dot-3">3</div><div class="prog-label">Proof</div></div>
+    <div class="prog-step"><div class="prog-dot" id="dot-4">4</div><div class="prog-label">Review</div></div>
+  </div>
+
+  <!-- STEP 1 — PROFILE -->
+  <div class="step active" id="step-1">
+    <div class="step-title">Your professional profile</div>
+    <div class="step-desc">Tell us about yourself. This information will be displayed on your expert badge visible to the community.</div>
+    <div class="field-row">
+      <div class="field"><label>First name *</label><input type="text" id="e-first" placeholder="Jane"/></div>
+      <div class="field"><label>Last name *</label><input type="text" id="e-last" placeholder="Doe"/></div>
+    </div>
+    <div class="field"><label>Email *</label><input type="email" id="e-email" placeholder="you@institution.edu"/></div>
+    <div class="field"><label>Primary field of expertise *</label>
+      <select id="e-field">
+        <option value="" disabled selected>Select your primary field…</option>
+        <option>Health & Medicine</option><option>Politics & Law</option>
+        <option>Science & Technology</option><option>Climate & Environment</option>
+        <option>Media & Journalism</option><option>Economics & Finance</option>
+        <option>History & Social Sciences</option><option>Cybersecurity</option>
+      </select>
+    </div>
+    <div class="field"><label>Current position / title *</label><input type="text" id="e-title" placeholder="e.g. Senior Researcher, University of Algiers"/></div>
+    <div class="field"><label>Institution / Organisation *</label><input type="text" id="e-org" placeholder="e.g. University of Algiers — Computer Science Dept."/></div>
+    <div class="field"><label>Brief bio (shown publicly) *</label><textarea id="e-bio" placeholder="Describe your expertise, research focus, and why you want to contribute to Rumify (min. 100 characters)."></textarea></div>
+    <div class="btn-row">
+      <button class="btn-next" onclick="next(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 — CREDENTIALS -->
+  <div class="step" id="step-2">
+    <div class="step-title">Academic & professional credentials</div>
+    <div class="step-desc">List your relevant qualifications. These are not shown publicly but are used by the admin team to verify your expertise.</div>
+    <div class="field"><label>Highest degree *</label>
+      <select><option disabled selected>Select…</option>
+        <option>PhD / Doctorate</option><option>Master's (MSc / MA)</option>
+        <option>Bachelor's (BSc / BA)</option><option>Professional certification</option>
+        <option>Industry experience (10+ years)</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Field of study *</label><input type="text" placeholder="e.g. Epidemiology"/></div>
+      <div class="field"><label>Graduation year</label><input type="number" placeholder="2019" min="1970" max="2025"/></div>
+    </div>
+    <div class="field"><label>Awarding institution *</label><input type="text" placeholder="e.g. University of Algiers"/></div>
+    <div class="field"><label>Published work or research (optional)</label><textarea placeholder="List titles, journals, or paste DOIs / links to relevant publications."></textarea></div>
+    <div class="field"><label>Professional profiles (optional)</label>
+      <input type="url" placeholder="LinkedIn, ResearchGate, Google Scholar, ORCID URL…"/>
+    </div>
+    <div class="field"><label>Why do you want to join as an expert? *</label><textarea placeholder="Describe your motivation and how your expertise would contribute to accurate rumor verification."></textarea></div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prev(2)">← Back</button>
+      <button class="btn-next" onclick="next(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 — PROOF DOCUMENTS -->
+  <div class="step" id="step-3">
+    <div class="step-title">Upload proof of credentials</div>
+    <div class="step-desc">Provide at least one verifiable document. All files are kept confidential and used only for identity and credential verification.</div>
+    <div class="proof-types">
+      <div class="proof-type on" onclick="toggleProof(this)"><div class="proof-type-icon">🎓</div><div class="proof-type-label">Degree certificate</div><div class="proof-type-desc">Diploma or official transcript</div></div>
+      <div class="proof-type" onclick="toggleProof(this)"><div class="proof-type-icon">🪪</div><div class="proof-type-label">Academic ID</div><div class="proof-type-desc">University / institution card</div></div>
+      <div class="proof-type" onclick="toggleProof(this)"><div class="proof-type-icon">📄</div><div class="proof-type-label">Published paper</div><div class="proof-type-desc">PDF of peer-reviewed work</div></div>
+      <div class="proof-type" onclick="toggleProof(this)"><div class="proof-type-icon">🏢</div><div class="proof-type-label">Employment letter</div><div class="proof-type-desc">Official letterhead from institution</div></div>
+    </div>
+    <div class="upload-zone" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+      <input type="file" id="proof-files" multiple accept=".pdf,.jpg,.jpeg,.png" onchange="handleFiles(this.files)"/>
+      <div class="upload-icon">📁</div>
+      <div class="upload-title">Drop files here or click to upload</div>
+      <div class="upload-sub">PDF, JPG, PNG — max 10 MB each · Multiple files accepted</div>
+    </div>
+    <div class="file-list" id="file-list"></div>
+    <div style="margin-top:16px;padding:12px 14px;background:#FFF8E1;border:1px solid #EDD97A;border-radius:8px;font-size:.81rem;color:#8A6D00;line-height:1.6">
+      🔒 <strong>Privacy note:</strong> Uploaded documents are encrypted at rest and accessible only to the Rumify admin team. They are deleted within 30 days of a final decision on your application.
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prev(3)">← Back</button>
+      <button class="btn-next" onclick="next(3)">Review application →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 — REVIEW -->
+  <div class="step" id="step-4">
+    <div class="step-title">Review your application</div>
+    <div class="step-desc">Please review the details below before submitting. Once submitted, the admin team will review within 3–5 business days.</div>
+    <div class="review-box">
+      <div class="review-row"><span class="review-key">Name</span><span class="review-val" id="rv-name">—</span></div>
+      <div class="review-row"><span class="review-key">Email</span><span class="review-val" id="rv-email">—</span></div>
+      <div class="review-row"><span class="review-key">Field</span><span class="review-val" id="rv-field">—</span></div>
+      <div class="review-row"><span class="review-key">Position</span><span class="review-val" id="rv-title">—</span></div>
+      <div class="review-row"><span class="review-key">Organisation</span><span class="review-val" id="rv-org">—</span></div>
+      <div class="review-row"><span class="review-key">Files uploaded</span><span class="review-val" id="rv-files">0</span></div>
+    </div>
+    <div style="padding:12px 14px;background:#EEF3FF;border:1px solid #C5D5F5;border-radius:8px;font-size:.82rem;color:#3B5BDB;line-height:1.6;margin-bottom:4px">
+      By submitting, you confirm that all information provided is accurate and that your credentials are genuine. Providing false information will result in permanent account suspension.
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prev(4)">← Back</button>
+      <button class="btn-next" onclick="submitApp()">Submit application</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success" id="success">
+    <div class="success-emoji">🎓</div>
+    <h2>Application submitted!</h2>
+    <p>Thank you for applying. Our admin team will review your credentials and proof documents.</p>
+    <div class="success-timeline">
+      <div class="tl-item"><div class="tl-dot" style="background:#1F6B3A"></div><div><div class="tl-text">Application received & acknowledged</div><div class="tl-time">Now</div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#8A6D00"></div><div><div class="tl-text">Admin team reviews credentials & proof</div><div class="tl-time">1–3 business days</div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:#3B5BDB"></div><div><div class="tl-text">Interview or follow-up (if required)</div><div class="tl-time">3–5 business days</div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--border)"></div><div><div class="tl-text">Decision notified by email</div><div class="tl-time">Within 5 business days</div></div></div>
+    </div>
+    <a class="back-link" href="results.html">← Back to browse</a>
+  </div>
+</main>
+<script>
+let curStep=1, uploadedFiles=[];
+const STEPS=4;
+
+function updateProgress(s){
+  for(let i=1;i<=STEPS;i++){
+    const d=document.getElementById('dot-'+i);
+    if(i<s){d.className='prog-dot done';d.textContent='✓';}
+    else if(i===s){d.className='prog-dot active';d.textContent=i;}
+    else{d.className='prog-dot';d.textContent=i;}
+  }
+}
+function showStep(s){
+  for(let i=1;i<=STEPS;i++)document.getElementById('step-'+i).classList.toggle('active',i===s);
+  updateProgress(s);curStep=s;
+}
+function next(from){
+  if(from===1){
+    const first=document.getElementById('e-first').value.trim();
+    const email=document.getElementById('e-email').value.trim();
+    const field=document.getElementById('e-field').value;
+    const pos=document.getElementById('e-title').value.trim();
+    const org=document.getElementById('e-org').value.trim();
+    if(!first||!email||!field||!pos||!org){alert('Please fill in all required fields.');return;}
+  }
+  if(from===3){
+    // populate review
+    document.getElementById('rv-name').textContent=(document.getElementById('e-first').value+' '+document.getElementById('e-last').value).trim();
+    document.getElementById('rv-email').textContent=document.getElementById('e-email').value;
+    document.getElementById('rv-field').textContent=document.getElementById('e-field').value;
+    document.getElementById('rv-title').textContent=document.getElementById('e-title').value;
+    document.getElementById('rv-org').textContent=document.getElementById('e-org').value;
+    document.getElementById('rv-files').textContent=uploadedFiles.length+' file'+(uploadedFiles.length!==1?'s':'');
+  }
+  showStep(from+1);
+}
+function prev(from){showStep(from-1);}
+function toggleProof(el){el.classList.toggle('on');}
+function handleFiles(files){
+  for(const f of files){uploadedFiles.push(f);addFileItem(f);}
+  if(uploadedFiles.length)document.querySelector('.upload-zone').classList.add('has-file');
+}
+function handleDrop(e){e.preventDefault();handleFiles(e.dataTransfer.files);}
+function addFileItem(f){
+  const list=document.getElementById('file-list');
+  const div=document.createElement('div');div.className='file-item';
+  const icon=f.type==='application/pdf'?'📄':'🖼️';
+  div.innerHTML=`<span class="file-icon">${icon}</span><span class="file-name">${f.name}</span><span style="font-size:.75rem;color:var(--muted)">${(f.size/1024/1024).toFixed(1)} MB</span><button class="file-rm" onclick="this.parentElement.remove()">✕</button>`;
+  list.appendChild(div);
+}
+async function submitApp(){
+  document.getElementById('progress').style.display='none';
+  document.getElementById('page-header').style.display='none';
+  for(let i=1;i<=STEPS;i++)document.getElementById('step-'+i).classList.remove('active');
+  await new Promise(r=>setTimeout(r,600));
+  document.getElementById('success').style.display='block';
+}
+</script>
+<script src="nav.js"></script>
+<script>injectNav('apply');</script>
+</body>
+</html>
